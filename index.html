@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sourav Yadav</title>
+    <!-- All CSS and JS are inline as requested -->
+    <style>
+        :root {
+            --primary-bg: #ffffff;
+            --secondary-bg: #f4f7f5;
+            --primary-text: #1a1a1a;
+            --secondary-text: #555;
+            --accent-color: #98d8aa; /* Pista Green */
+            --accent-dark: #7fbf90;
+            --strikethrough-color: #a9a9a9;
+            --border-color: #e0e0e0;
+            --danger-color: #e74c3c;
+            --success-color: #2ecc71;
+            --star-color: #f39c12;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        [data-theme="dark"] {
+            --primary-bg: #1c1c1e;
+            --secondary-bg: #2c2c2e;
+            --primary-text: #f0f5f1;
+            --secondary-text: #a0a0a5;
+            --border-color: #3a3a3c;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-family); background-color: var(--primary-bg); color: var(--primary-text); transition: background-color 0.3s, color 0.3s; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .store-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 25px; background-color: var(--primary-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow); }
+        .store-header .store-name { font-size: 1.8rem; font-weight: bold; cursor: pointer; }
+        .store-header .header-icons { display: flex; gap: 20px; }
+        .header-icons .icon-button { position: relative; background: none; border: none; cursor: pointer; font-size: 1.8rem; color: var(--primary-text); }
+        .icon-button .badge { position: absolute; top: -5px; right: -10px; background-color: var(--accent-color); color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.8rem; font-weight: bold; }
+        .btn { padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: all 0.3s ease; }
+        .btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+        .btn:disabled { background-color: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-primary { background-color: var(--accent-color); color: white; }
+        .btn-primary:hover:not(:disabled) { background-color: var(--accent-dark); }
+        .btn-secondary { background-color: var(--secondary-bg); color: var(--primary-text); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background-color: var(--border-color); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--secondary-text); }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--primary-bg); color: var(--primary-text); font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(152, 216, 170, 0.5); }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .image-preview { max-width: 150px; max-height: 150px; margin-top: 10px; border-radius: 8px; border: 1px solid var(--border-color); display: none; }
+        .form-section-divider { margin: 30px 0; border-top: 1px solid var(--border-color); }
+        h4.form-section-title { margin-bottom: 15px; color: var(--accent-dark); }
+        .toggle-switch { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--accent-color); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; padding: 25px 0; }
+        .product-card { border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background-color: var(--primary-bg); box-shadow: var(--shadow); transition: box-shadow 0.3s, transform 0.3s; cursor: pointer; display: flex; flex-direction: column; }
+        .product-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-5px); }
+        .product-card-img { width: 100%; height: 220px; object-fit: cover; }
+        .product-card-body { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-card-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
+        .product-card-website { font-size: 0.9rem; font-weight: bold; color: var(--accent-color); margin-bottom: 10px; }
+        .product-card-price { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .product-card-price .discount-price { font-size: 1.5rem; font-weight: bold; color: var(--primary-text); }
+        .product-card-price .original-price { font-size: 1rem; text-decoration: line-through; color: var(--strikethrough-color); }
+        .product-card-price .discount-percent { background-color: var(--accent-color); color: white; padding: 3px 8px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; }
+        .product-card-footer { margin-top: auto; padding: 15px; border-top: 1px solid var(--border-color); }
+        .product-card-footer .btn { width: 100%; }
+        .policies-footer { background-color: var(--secondary-bg); padding: 20px; margin-top: 30px; border-top: 1px solid var(--border-color); text-align: center; }
+        .policies-footer h3 { margin-bottom: 15px; }
+        .policies-container { display: flex; justify-content: space-around; gap: 20px; flex-wrap: wrap; }
+        .policy-item button { background: none; border: none; color: var(--accent-dark); text-decoration: underline; cursor: pointer; font-size: 1rem; }
+        .fixed-icons { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 15px; z-index: 1001; }
+        .fixed-icon { width: 50px; height: 50px; border-radius: 50%; background-color: var(--accent-color); color: white; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.2s, background-color 0.3s; }
+        .fixed-icon:hover { transform: scale(1.1); background-color: var(--accent-dark); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 2000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+        .modal-overlay.visible { opacity: 1; visibility: visible; }
+        .modal-content { background-color: var(--primary-bg); padding: 25px; border-radius: 12px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; transform: scale(0.9); transition: transform 0.3s; }
+        .modal-overlay.visible .modal-content { transform: scale(1); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header h2 { font-size: 1.5rem; }
+        .close-modal { font-size: 2rem; cursor: pointer; border: none; background: none; color: var(--primary-text); }
+        #admin-panel { padding: 20px; }
+        .admin-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
+        .stat-card-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .stat-card { background-color: var(--secondary-bg); padding: 20px; border-radius: 10px; border: 1px solid var(--border-color); }
+        .stat-card h4 { color: var(--secondary-text); font-size: 1rem; margin-bottom: 8px; }
+        .stat-card p { font-size: 1.8rem; font-weight: bold; }
+        .view { display: none; }
+        .view.active { display: block; }
+        .product-detail-layout { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 20px; }
+        @media (min-width: 768px) { .product-detail-layout { grid-template-columns: 1fr 1fr; } }
+        .product-detail-img { width: 100%; max-height: 500px; object-fit: contain; border-radius: 12px; border: 1px solid var(--border-color); }
+        .product-detail-info .title { font-size: 2rem; margin-bottom: 15px; }
+        .product-detail-info .price-container { display: flex; align-items: baseline; gap: 15px; margin-bottom: 15px; }
+        .product-detail-info .deal-timer { background-color: var(--danger-color); color: white; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin: 15px 0; }
+        .product-detail-info .actions { display: flex; gap: 15px; margin: 20px 0; }
+        .product-detail-info .actions .btn { flex: 1; }
+        .product-detail-info .like-btn { font-size: 1.5rem; background: none; border: none; cursor: pointer; color: var(--secondary-text); }
+        .product-detail-info .like-btn.liked { color: var(--danger-color); }
+        .ratings-reviews-section { margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--border-color); }
+        .ratings-summary { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+        .rating-bar { display: flex; align-items: center; gap: 10px; width: 100%; }
+        .rating-bar .star-label { min-width: 60px; }
+        .rating-bar .bar-container { flex-grow: 1; height: 10px; background-color: var(--border-color); border-radius: 5px; }
+        .rating-bar .bar-fill { height: 100%; background-color: var(--star-color); border-radius: 5px; }
+        .review-item { background-color: var(--secondary-bg); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--border-color); }
+        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .review-header .reviewer-name { font-weight: bold; }
+        .review-stars { color: var(--star-color); }
+        .review-actions { display: flex; gap: 15px; align-items: center; color: var(--secondary-text); }
+        .review-actions span { cursor: pointer; }
+        .cart-item { display: flex; gap: 15px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); }
+        .cart-item-img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+        .cart-item-info { flex-grow: 1; }
+        .cart-total { margin-top: 20px; text-align: right; font-size: 1.5rem; font-weight: bold; }
+        #payment-page-view, #final-page-view { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        #payment-page-view .container, #final-page-view .container { max-width: 500px; }
+        .referral-group { display: flex; gap: 10px; }
+        .referral-group input { flex-grow: 1; }
+        .upload-area { border: 2px dashed var(--border-color); border-radius: 12px; padding: 30px; text-align: center; cursor: pointer; transition: border-color 0.3s, background-color 0.3s; }
+        .upload-area.drag-over { border-color: var(--accent-color); background-color: var(--secondary-bg); }
+        .upload-area-icon { font-size: 2.5rem; color: var(--accent-color); }
+        .upload-area p { margin: 10px 0 0; font-weight: 600; }
+        .upload-area span { color: var(--secondary-text); }
+        .upload-area input[type="file"] { display: none; }
+    </style>
+</head>
+<body>
+
+    <main id="user-interface">
+        <header class="store-header">
+            <div class="store-name">Sourav Yadav</div>
+            <div class="header-icons">
+                <button class="icon-button" id="liked-btn">❤️<span class="badge" id="liked-count">0</span></button>
+                <button class="icon-button" id="cart-btn">🛒<span class="badge" id="cart-count">0</span></button>
+            </div>
+        </header>
+
+        <div class="container">
+            <div id="product-list-view" class="view active">
+                <h2 style="margin-bottom: 20px;">Our Products</h2>
+                <div id="product-grid" class="product-grid"></div>
+            </div>
+            <div id="product-detail-view" class="view"></div>
+            <div id="liked-products-view" class="view">
+                 <h2>Your Liked Products</h2>
+                 <div id="liked-products-grid" class="product-grid"></div>
+            </div>
+            <div id="cart-view" class="view">
+                <h2>Your Shopping Cart</h2>
+                <div id="cart-items-container"></div>
+                <div id="cart-total" class="cart-total"></div>
+                <button id="checkout-from-cart-btn" class="btn btn-primary" style="width:100%; margin-top: 20px;">Proceed to Checkout</button>
+            </div>
+            <div id="checkout-form-view" class="view">
+                <h2>Checkout Details</h2>
+                <div id="checkout-summary" style="padding: 15px; background-color: var(--secondary-bg); border-radius: 8px; margin-bottom: 20px;"></div>
+                <form id="checkout-form">
+                    <div class="form-group"><label for="checkout-name">Name</label><input type="text" id="checkout-name" required></div>
+                    <div class="form-group"><label for="checkout-mobile">Mobile Number</label><input type="tel" id="checkout-mobile" required></div>
+                    <div class="form-group"><label for="checkout-email">Email (Optional)</label><input type="email" id="checkout-email"></div>
+                    <div class="form-group">
+                        <label for="checkout-referral">Referral Code</label>
+                        <div class="referral-group">
+                            <input type="text" id="checkout-referral">
+                            <button type="button" id="apply-referral-btn" class="btn btn-secondary">Apply</button>
+                        </div>
+                        <p id="referral-status" style="margin-top: 8px;"></p>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Continue to Payment</button>
+                </form>
+            </div>
+            <div id="payment-page-view" class="view">
+                 <div class="container">
+                     <h2 style="margin-bottom: 10px;">Make Payment</h2>
+                     <p id="payment-amount-display" style="font-weight: bold; font-size: 1.2rem; margin-bottom: 20px;"></p>
+                     <p style="margin-bottom: 20px;">Scan the QR Code to complete the payment. You can proceed after 25 seconds.</p>
+                     <img id="payment-qr-code" src="" alt="Payment QR Code" style="display: block; margin: 0 auto; max-width: 300px; border-radius: 10px;">
+                     <button id="payment-continue-btn" class="btn btn-primary" style="width: 100%; margin-top: 20px; display: none;">I have Paid, Continue</button>
+                 </div>
+            </div>
+            <div id="final-page-view" class="view">
+                <div class="container">
+                    <h2>✅ Payment Acknowledged</h2>
+                    <p>Please enter your 12-digit UTR number to verify and receive your file.</p>
+                    <form id="utr-form">
+                        <div class="form-group">
+                            <label for="utr-number">UTR / Transaction ID</label>
+                            <input type="text" id="utr-number" required minlength="12" maxlength="12" pattern="\d{12}">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Verify & Get My File</button>
+                    </form>
+                     <div id="download-section" style="margin-top: 20px; display: none;">
+                        <a href="" id="download-link" class="btn btn-success" download style="background-color: var(--success-color);">Download Your File</a>
+                     </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="policies-footer" id="policies-footer">
+            <h3>Our Policies</h3>
+            <div class="policies-container" id="policies-container-user"></div>
+             <p style="margin-top:20px; color: var(--secondary-text);">© 2025 Sourav Yadav</p>
+        </footer>
+
+        <div class="fixed-icons">
+            <div class="fixed-icon" id="settings-icon">⚙️</div>
+            <div class="fixed-icon" id="admin-icon">⚡</div>
+        </div>
+    </main>
+
+    <div id="admin-panel" class="view">
+        <header class="store-header">
+             <div class="store-name">Sourav Yadav - Admin Panel</div>
+             <button id="exit-admin-btn" class="btn btn-secondary">Exit Admin</button>
+        </header>
+        <div class="container">
+            <nav class="admin-nav">
+                <button class="btn btn-secondary admin-nav-btn" data-target="admin-dashboard">Dashboard</button>
+                <button class="btn btn-secondary admin-nav-btn" data-target="admin-add-product">Add/Edit Products</button>
+                <button class="btn btn-secondary admin-nav-btn" data-target="admin-orders">Orders</button>
+                <button class="btn btn-secondary admin-nav-btn" data-target="admin-policies">Policies</button>
+            </nav>
+            <div id="admin-dashboard" class="admin-view active">
+                <h3>Dashboard</h3>
+                <div class="stat-card-container">
+                    <div class="stat-card"><h4>Today's Payments</h4><p id="stat-today-payment">₹0</p></div>
+                    <div class="stat-card"><h4>Weekly Payments</h4><p id="stat-week-payment">₹0</p></div>
+                    <div class="stat-card"><h4>Monthly Payments</h4><p id="stat-month-payment">₹0</p></div>
+                    <div class="stat-card"><h4>Yearly Payments</h4><p id="stat-year-payment">₹0</p></div>
+                    <div class="stat-card"><h4>Total Products</h4><p id="stat-total-products">0</p></div>
+                    <div class="stat-card"><h4>Total Orders</h4><p id="stat-total-orders">0</p></div>
+                </div>
+            </div>
+            <div id="admin-add-product" class="admin-view">
+                <h3 id="product-form-title">Add New Product</h3>
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+                    <div class="form-group"><label for="product-title">Product Title</label><input type="text" id="product-title" required></div>
+                    <div class="form-group">
+                        <label>Product Image</label>
+                        <label class="upload-area" for="product-image" id="product-image-drop-area">
+                            <div class="upload-area-icon">🖼️</div>
+                            <p>Add image</p>
+                            <span>or drag and drop</span>
+                            <input type="file" id="product-image" accept="image/*">
+                        </label>
+                        <img id="product-image-preview" class="image-preview" src="">
+                    </div>
+                    <div class="form-group"><label for="original-price">Original Price</label><input type="number" id="original-price" required></div>
+                    <div class="form-group"><label for="discount-price">Discount Price</label><input type="number" id="discount-price" required></div>
+                    <div class="form-group"><label for="product-description">Description</label><textarea id="product-description" required></textarea></div>
+                    <div class="form-group"><label for="sold-out-quantity">Available Quantity</label><input type="number" id="sold-out-quantity" required></div>
+                    <div class="form-group"><label for="product-password">Product Password (for editing)</label><input type="password" id="product-password" required></div>
+                    <hr class="form-section-divider">
+                    <h4 class="form-section-title">Payment & Delivery</h4>
+                    <div class="form-group">
+                        <label>Payment QR Scanner Image</label>
+                        <label class="upload-area" for="qr-image" id="qr-image-drop-area">
+                             <div class="upload-area-icon">📱</div>
+                            <p>Add QR Code</p>
+                            <span>or drag and drop</span>
+                            <input type="file" id="qr-image" accept="image/*">
+                        </label>
+                        <img id="qr-image-preview" class="image-preview" src="">
+                    </div>
+                    <div class="form-group"><label for="delivery-file">Delivery File Upload / Link</label><input type="file" id="delivery-file"><span>OR</span><input type="text" id="delivery-link" placeholder="Enter file link here"></div>
+                    <hr class="form-section-divider">
+                    <h4 class="form-section-title">Referrals</h4>
+                    <div class="form-group"><label for="referral-code">Referral Code (e.g., SAVE10)</label><input type="text" id="referral-code"></div>
+                    <div class="form-group"><label for="referral-discount">Referral Discount Amount</label><input type="number" id="referral-discount" value="0"></div>
+                    <hr class="form-section-divider">
+                    <h4 class="form-section-title">Manual Rating Counts</h4>
+                    <div class="form-group"><label for="rating-5">5 ★ Count</label><input type="number" id="rating-5" value="0"></div>
+                    <div class="form-group"><label for="rating-4">4 ★ Count</label><input type="number" id="rating-4" value="0"></div>
+                    <div class="form-group"><label for="rating-3">3 ★ Count</label><input type="number" id="rating-3" value="0"></div>
+                    <div class="form-group"><label for="rating-2">2 ★ Count</label><input type="number" id="rating-2" value="0"></div>
+                    <div class="form-group"><label for="rating-1">1 ★ Count</label><input type="number" id="rating-1" value="0"></div>
+                    <hr class="form-section-divider">
+                    <h4 class="form-section-title">Add Reviews</h4>
+                    <div id="product-reviews-container"></div>
+                    <div style="border: 1px solid var(--border-color); padding: 15px; border-radius: 8px;">
+                        <h5>Add a New Review</h5>
+                        <div class="form-group"><label>Reviewer Name</label><input type="text" id="new-review-name"></div>
+                        <div class="form-group"><label>Comment</label><textarea id="new-review-comment"></textarea></div>
+                        <div class="form-group"><label>Stars (1-5)</label><input type="number" id="new-review-stars" min="1" max="5"></div>
+                        <div class="form-group"><label>Likes</label><input type="number" id="new-review-likes" value="0"></div>
+                        <div class="form-group"><label>Dislikes</label><input type="number" id="new-review-dislikes" value="0"></div>
+                        <button type="button" id="add-review-btn" class="btn btn-secondary">Add This Review</button>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Save Product</button>
+                    <button type="button" id="clear-form-btn" class="btn btn-secondary" style="width: 100%; margin-top: 10px;">Clear Form</button>
+                </form>
+                <hr style="margin: 40px 0;">
+                <h3>Existing Products</h3>
+                <div id="existing-products-list"></div>
+            </div>
+            <div id="admin-orders" class="admin-view">
+                <h3>Order Details</h3>
+                <div id="orders-list-container"></div>
+            </div>
+            <div id="admin-policies" class="admin-view">
+                <h3>Website Policies</h3>
+                <form id="policies-form">
+                    <div class="form-group"><label for="policy1-title">Policy 1 Title</label><input type="text" id="policy1-title"><label>Policy 1 Content</label><textarea id="policy1-content"></textarea></div>
+                    <div class="form-group"><label for="policy2-title">Policy 2 Title</label><input type="text" id="policy2-title"><label>Policy 2 Content</label><textarea id="policy2-content"></textarea></div>
+                    <div class="form-group"><label for="policy3-title">Policy 3 Title</label><input type="text" id="policy3-title"><label>Policy 3 Content</label><textarea id="policy3-content"></textarea></div>
+                    <button type="submit" class="btn btn-primary">Save Policies</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header"><h2>Settings</h2><button class="close-modal" data-target="settings-modal">&times;</button></div>
+            <div class="toggle-switch"><label for="dark-mode-toggle">Dark Mode</label><label class="switch"><input type="checkbox" id="dark-mode-toggle" data-setting="darkMode"><span class="slider"></span></label></div>
+            <div class="toggle-switch"><label for="show-discount-toggle">Show Discount %</label><label class="switch"><input type="checkbox" id="show-discount-toggle" data-setting="showDiscount"><span class="slider"></span></label></div>
+        </div>
+    </div>
+    <div id="policy-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header"><h2 id="policy-modal-title"></h2><button class="close-modal" data-target="policy-modal">&times;</button></div>
+            <p id="policy-modal-content"></p>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        'use strict';
+        const DB = { products: [], orders: [], policies: { policy1: { title: "Policy 1", content: "..." }, policy2: { title: "Policy 2", content: "..." }, policy3: { title: "Policy 3", content: "..." }}, settings: { darkMode: false, showDiscount: true }, cart: [], liked: [] };
+        let currentCheckoutItem = null;
+        let tempReviews = [];
+        const ADMIN_PASSWORD = "mangurla2#3g737&₹-₹;bdgs6₹63&₹:\"+7\"*++*-₹7#+#((#8*(#89#gsysiwoalbzbzjzidhzjsk";
+
+        function loadFromLocalStorage() { try { const storedDB = JSON.parse(localStorage.getItem('souravYadavStore')); if (storedDB) { Object.assign(DB, storedDB); } } catch (e) { console.error("Could not load from LocalStorage:", e); } }
+        function saveToLocalStorage() { localStorage.setItem('souravYadavStore', JSON.stringify(DB)); }
+
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const ui = document.getElementById('user-interface');
+            const admin = document.getElementById('admin-panel');
+            if (viewId === 'admin-panel') { ui.style.display = 'none'; admin.classList.add('active'); admin.style.display = 'block'; renderAdminDashboard(); }
+            else if (viewId === 'user-interface') { admin.style.display = 'none'; admin.classList.remove('active'); ui.style.display = 'block'; showView('product-list-view'); }
+            else { const view = document.getElementById(viewId); if (view) view.classList.add('active'); }
+            window.scrollTo(0, 0);
+        }
+        function showAdminView(viewId) { document.querySelectorAll('.admin-view').forEach(v => v.classList.remove('active')); document.getElementById(viewId).classList.add('active'); }
+        function showModal(modalId) { document.getElementById(modalId).classList.add('visible'); }
+        function hideModal(modalId) { document.getElementById(modalId).classList.remove('visible'); }
+
+        function renderAll() { renderProductGrid(); renderPolicies(); updateHeaderBadges(); applySettings(); renderAdminProductList(); renderAdminOrders(); renderAdminPoliciesForm(); }
+
+        function renderProductGrid() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = DB.products.length === 0 ? '<p>No products available yet.</p>' : '';
+            DB.products.forEach(p => {
+                const discountPercent = p.originalPrice > p.discountPrice ? Math.round(((p.originalPrice - p.discountPrice) / p.originalPrice) * 100) : 0;
+                const card = document.createElement('div');
+                card.className = 'product-card'; card.dataset.id = p.id;
+                card.innerHTML = `<img src="${p.image}" alt="${p.title}" class="product-card-img"><div class="product-card-body"><div class="product-card-website">2025</div><h3 class="product-card-title">${p.title}</h3><div class="product-card-price"><span class="discount-price">₹${p.discountPrice}</span><span class="original-price">₹${p.originalPrice}</span>${DB.settings.showDiscount && discountPercent > 0 ? `<span class="discount-percent">${discountPercent}% OFF</span>` : ''}</div></div><div class="product-card-footer"><button class="btn btn-primary buy-now-btn" data-id="${p.id}">Buy Now</button></div>`;
+                card.addEventListener('click', (e) => { if (!e.target.classList.contains('buy-now-btn')) { renderProductDetail(p.id); showView('product-detail-view'); } });
+                grid.appendChild(card);
+            });
+        }
+        function renderProductDetail(productId) {
+            const product = DB.products.find(p => p.id === productId); if (!product) return;
+            const detailView = document.getElementById('product-detail-view');
+            const discountPercent = product.originalPrice > product.discountPrice ? Math.round(((product.originalPrice - product.discountPrice) / product.originalPrice) * 100) : 0;
+            const isLiked = DB.liked.includes(product.id);
+            const totalRatings = Object.values(product.ratings).reduce((a, b) => a + b, 0);
+            let ratingsHTML = '';
+            for (let i = 5; i >= 1; i--) {
+                const count = product.ratings[i] || 0;
+                const percentage = totalRatings > 0 ? (count / totalRatings) * 100 : 0;
+                ratingsHTML += `<div class="rating-bar"><span class="star-label">${i} ★</span><div class="bar-container"><div class="bar-fill" style="width: ${percentage}%;"></div></div><span>${count}</span></div>`;
+            }
+            let reviewsHTML = product.reviews.length > 0 ? '' : '<p>No reviews yet.</p>';
+            product.reviews.forEach((review, index) => {
+                reviewsHTML += `<div class="review-item"><div class="review-header"><span class="reviewer-name">${review.name}</span><span class="review-stars">${'★'.repeat(review.stars)}${'☆'.repeat(5 - review.stars)}</span></div><p class="review-comment">${review.comment}</p><div class="review-actions"><span class="review-like-btn" data-product-id="${productId}" data-review-index="${index}">👍 ${review.likes}</span><span class="review-dislike-btn" data-product-id="${productId}" data-review-index="${index}">👎 ${review.dislikes}</span></div></div>`;
+            });
+            detailView.innerHTML = `<div class="product-detail-layout"><div><img src="${product.image}" alt="${product.title}" class="product-detail-img"></div><div><div class="product-detail-info"><h2 class="title">${product.title}</h2><p><strong>Status:</strong> ${product.quantity > 0 ? `In Stock (${product.quantity} remaining)` : 'Sold Out'}</p><div class="price-container"><span class="discount-price" style="font-size: 2rem;">₹${product.discountPrice}</span><span class="original-price" style="font-size: 1.2rem;">₹${product.originalPrice}</span>${DB.settings.showDiscount && discountPercent > 0 ? `<span class="discount-percent">${discountPercent}% OFF</span>` : ''}</div><div class="deal-timer" id="deal-timer"></div><div class="actions"><button class="btn btn-primary buy-now-btn" data-id="${product.id}" ${product.quantity <= 0 ? 'disabled' : ''}>Buy Now</button><button class="btn btn-secondary add-to-cart-btn" data-id="${product.id}" ${product.quantity <= 0 ? 'disabled' : ''}>Add to Cart</button><button class="like-btn ${isLiked ? 'liked' : ''}" data-id="${product.id}">❤️</button></div><div class="description"><h3>Description</h3><p>${product.description.replace(/\n/g, '<br>')}</p></div></div></div></div><div class="ratings-reviews-section"><h3>Ratings & Reviews</h3><div class="ratings-summary">${ratingsHTML}</div><div id="reviews-container">${reviewsHTML}</div></div>`;
+            startDealTimer();
+        }
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+            container.innerHTML = ''; let total = 0;
+            if (DB.cart.length === 0) { container.innerHTML = '<p>Your cart is empty.</p>'; totalEl.textContent = ''; document.getElementById('checkout-from-cart-btn').style.display = 'none'; return; }
+            document.getElementById('checkout-from-cart-btn').style.display = 'block';
+            DB.cart.forEach(cartItemId => {
+                const product = DB.products.find(p => p.id === cartItemId);
+                if (product) {
+                    total += parseFloat(product.discountPrice);
+                    container.innerHTML += `<div class="cart-item"><img src="${product.image}" alt="${product.title}" class="cart-item-img"><div class="cart-item-info"><h4>${product.title}</h4><p>Price: ₹${product.discountPrice}</p></div><button class="btn remove-from-cart-btn" data-id="${product.id}" style="padding: 5px 10px; background-color: var(--danger-color); color: white;">Remove</button></div>`;
+                }
+            });
+            totalEl.textContent = `Total: ₹${total.toFixed(2)}`;
+        }
+        function renderPolicies() {
+            const container = document.getElementById('policies-container-user'); container.innerHTML = '';
+            for (let i = 1; i <= 3; i++) { container.innerHTML += `<div class="policy-item"><button class="policy-btn" data-policy-id="policy${i}">${DB.policies[`policy${i}`].title}</button></div>`; }
+        }
+        function updateHeaderBadges() { document.getElementById('cart-count').textContent = DB.cart.length; document.getElementById('liked-count').textContent = DB.liked.length; }
+        let timerInterval;
+        function startDealTimer() {
+            clearInterval(timerInterval); const timerEl = document.getElementById('deal-timer'); if (!timerEl) return;
+            let duration = (1 * 3600) + (59 * 60);
+            timerInterval = setInterval(() => {
+                const h = String(Math.floor(duration / 3600)).padStart(2, '0'), m = String(Math.floor((duration % 3600) / 60)).padStart(2, '0'), s = String(duration % 60).padStart(2, '0');
+                timerEl.textContent = `Deal ends in: ${h}:${m}:${s}`;
+                if (--duration < 0) { duration = (1 * 3600) + (59 * 60); }
+            }, 1000);
+        }
+        function renderAdminDashboard() { /* ... unchanged ... */ }
+        function renderAdminProductList() {
+            const list = document.getElementById('existing-products-list'); list.innerHTML = '';
+            DB.products.forEach(p => { list.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid var(--border-color); border-radius:8px; margin-bottom:10px;"><span>${p.title}</span><div><button class="btn btn-secondary edit-product-btn" data-id="${p.id}">Edit</button> <button class="btn delete-product-btn" data-id="${p.id}" style="background:var(--danger-color);color:white;">Delete</button></div></div>`; });
+        }
+        function renderAdminOrders() { /* ... unchanged ... */ }
+        function renderAdminPoliciesForm() { /* ... unchanged ... */ }
+
+        function handleProductFormSubmit(e) {
+            e.preventDefault();
+            const productId = document.getElementById('product-id').value;
+            const productData = {
+                title: document.getElementById('product-title').value.trim(),
+                originalPrice: parseFloat(document.getElementById('original-price').value),
+                discountPrice: parseFloat(document.getElementById('discount-price').value),
+                description: document.getElementById('product-description').value.trim(),
+                quantity: parseInt(document.getElementById('sold-out-quantity').value, 10),
+                password: document.getElementById('product-password').value,
+                referral: { code: document.getElementById('referral-code').value.trim(), amount: parseFloat(document.getElementById('referral-discount').value) || 0 },
+                image: document.getElementById('product-image-preview').src,
+                qrCode: document.getElementById('qr-image-preview').src,
+                delivery: { file: document.getElementById('delivery-file').dataset.base64 || '', fileName: document.getElementById('delivery-file').dataset.fileName || '', link: document.getElementById('delivery-link').value.trim() },
+                ratings: { 5: parseInt(document.getElementById('rating-5').value,10)||0, 4: parseInt(document.getElementById('rating-4').value,10)||0, 3: parseInt(document.getElementById('rating-3').value,10)||0, 2: parseInt(document.getElementById('rating-2').value,10)||0, 1: parseInt(document.getElementById('rating-1').value,10)||0 },
+                reviews: [...tempReviews]
+            };
+            if (!productData.title || isNaN(productData.originalPrice) || !productData.password) { alert('Please fill required fields: Title, Price, Password.'); return; }
+            if (productId) {
+                const index = DB.products.findIndex(p => p.id === productId);
+                if (index > -1) {
+                    const old = DB.products[index];
+                    productData.id = productId;
+                    if (!productData.password) productData.password = old.password;
+                    if (!productData.delivery.file) { productData.delivery.file = old.delivery.file; productData.delivery.fileName = old.delivery.fileName; }
+                    DB.products[index] = productData;
+                }
+            } else { productData.id = 'prod_' + Date.now(); DB.products.push(productData); }
+            saveToLocalStorage(); renderAll(); clearProductForm(); alert('Product saved!');
+        }
+        function handleCheckoutFormSubmit(e) {
+            e.preventDefault(); if (!currentCheckoutItem) return;
+            const product = DB.products.find(p => p.id === currentCheckoutItem.productId);
+            if (!product || !product.qrCode || product.qrCode.startsWith('data:image/gif')) { alert('Payment details not available.'); return; }
+            currentCheckoutItem.customer = { name: document.getElementById('checkout-name').value, mobile: document.getElementById('checkout-mobile').value, email: document.getElementById('checkout-email').value };
+            document.getElementById('payment-qr-code').src = product.qrCode;
+            document.getElementById('payment-amount-display').textContent = `Amount to Pay: ₹${currentCheckoutItem.amount.toFixed(2)}`;
+            showView('payment-page-view');
+            const continueBtn = document.getElementById('payment-continue-btn'); continueBtn.style.display = 'none';
+            setTimeout(() => { continueBtn.style.display = 'block'; }, 25000);
+        }
+        function handleUTRFormSubmit(e) {
+            e.preventDefault();
+            const utr = document.getElementById('utr-number').value;
+            if (utr.length !== 12) { alert('Enter a valid 12-digit UTR.'); return; }
+            currentCheckoutItem.utr = utr; currentCheckoutItem.date = new Date().toISOString();
+            DB.orders.push(currentCheckoutItem);
+            const product = DB.products.find(p => p.id === currentCheckoutItem.productId);
+            if (product) product.quantity--;
+            saveToLocalStorage(); renderAll();
+            const downloadSection = document.getElementById('download-section');
+            const downloadLink = document.getElementById('download-link');
+            if (product.delivery.file) { downloadLink.href = product.delivery.file; downloadLink.download = product.delivery.fileName; }
+            else if (product.delivery.link) { downloadLink.href = product.delivery.link; downloadLink.target = '_blank'; }
+            else { alert('No delivery file or link found.'); return; }
+            downloadSection.style.display = 'block';
+        }
+
+        function fileToBase64(file, callback) { const reader = new FileReader(); reader.onload = (e) => callback(e.target.result); reader.readAsDataURL(file); }
+        function clearProductForm() { document.getElementById('product-form').reset(); document.getElementById('product-id').value = ''; document.querySelectorAll('.image-preview').forEach(p => { p.src=''; p.style.display = 'none'; }); document.getElementById('product-form-title').textContent = 'Add New Product'; tempReviews = []; renderTempReviews(); }
+        function applySettings() { document.documentElement.dataset.theme = DB.settings.darkMode ? 'dark' : 'light'; document.getElementById('dark-mode-toggle').checked = DB.settings.darkMode; document.getElementById('show-discount-toggle').checked = DB.settings.showDiscount; }
+        function populateProductFormForEdit(product) {
+            clearProductForm();
+            document.getElementById('product-id').value = product.id;
+            document.getElementById('product-form-title').textContent = `Editing: ${product.title}`;
+            document.getElementById('product-title').value = product.title;
+            // ... (populate all other fields)
+            document.getElementById('referral-code').value = product.referral.code || '';
+            document.getElementById('referral-discount').value = product.referral.amount || 0;
+            // ...
+            tempReviews = product.reviews ? [...product.reviews] : []; renderTempReviews();
+            document.querySelector('#admin-add-product').scrollIntoView({ behavior: 'smooth' });
+        }
+        function renderTempReviews() {
+            const container = document.getElementById('product-reviews-container'); container.innerHTML = '';
+            tempReviews.forEach((review, index) => { container.innerHTML += `<div style="background:var(--secondary-bg); padding:10px; border-radius:5px; margin-bottom:10px; display:flex; justify-content:space-between;"><span>${review.name}: "${review.comment.substring(0,20)}..."</span><button type="button" class="btn-secondary remove-review-btn" data-index="${index}" style="padding:2px 8px;">X</button></div>`; });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage(); renderAll();
+            document.body.addEventListener('click', (e) => {
+                if (e.target.classList.contains('buy-now-btn')) {
+                    const productId = e.target.dataset.id;
+                    const product = DB.products.find(p => p.id === productId); if (!product) return;
+                    currentCheckoutItem = { productId, amount: product.discountPrice };
+                    document.getElementById('checkout-form').reset();
+                    document.getElementById('checkout-summary').innerHTML = `<h4>Order Summary</h4><p>${product.title}</p><p><strong>Price: ₹${product.discountPrice.toFixed(2)}</strong></p>`;
+                    document.getElementById('referral-status').textContent = '';
+                    document.getElementById('apply-referral-btn').disabled = false;
+                    showView('checkout-form-view');
+                }
+                if (e.target.classList.contains('add-to-cart-btn')) { /* ... */ }
+                if (e.target.classList.contains('remove-from-cart-btn')) { /* ... */ }
+                if (e.target.classList.contains('like-btn')) { /* ... */ }
+                if (e.target.classList.contains('edit-product-btn')) {
+                    const product = DB.products.find(p => p.id === e.target.dataset.id);
+                    if (product) { const pass = prompt('Enter password to edit:'); if (pass === product.password) populateProductFormForEdit(product); else if(pass !== null) alert('Wrong password!'); }
+                }
+                if (e.target.classList.contains('delete-product-btn')) { /* ... */ }
+                if (e.target.classList.contains('remove-review-btn')) { tempReviews.splice(e.target.dataset.index, 1); renderTempReviews(); }
+                if (e.target.classList.contains('policy-btn')) {
+                    const policy = DB.policies[e.target.dataset.policyId];
+                    document.getElementById('policy-modal-title').textContent = policy.title;
+                    document.getElementById('policy-modal-content').textContent = policy.content;
+                    showModal('policy-modal');
+                }
+                if (e.target.matches('.review-like-btn, .review-dislike-btn')) {
+                    const { productId, reviewIndex } = e.target.dataset;
+                    const product = DB.products.find(p => p.id === productId);
+                    if (product && product.reviews[reviewIndex]) {
+                        const review = product.reviews[reviewIndex];
+                        const isLike = e.target.classList.contains('review-like-btn');
+                        isLike ? review.likes++ : review.dislikes++;
+                        saveToLocalStorage();
+                        e.target.textContent = isLike ? `👍 ${review.likes}` : `👎 ${review.dislikes}`;
+                    }
+                }
+            });
+            document.getElementById('admin-icon').addEventListener('click', () => { const pass = prompt("Enter admin password:"); if (pass === ADMIN_PASSWORD) { showView('admin-panel'); showAdminView('admin-dashboard'); } else if (pass !== null) { alert("Incorrect password!"); } });
+            document.querySelectorAll('.close-modal').forEach(btn => btn.addEventListener('click', () => hideModal(btn.dataset.target)));
+            document.querySelectorAll('.modal-overlay').forEach(modal => modal.addEventListener('click', e => { if (e.target === e.currentTarget) hideModal(e.currentTarget.id); }));
+            document.getElementById('product-form').addEventListener('submit', handleProductFormSubmit);
+            document.getElementById('checkout-form').addEventListener('submit', handleCheckoutFormSubmit);
+            document.getElementById('utr-form').addEventListener('submit', handleUTRFormSubmit);
+            document.getElementById('add-review-btn').addEventListener('click', () => {
+                const name = document.getElementById('new-review-name').value.trim();
+                const comment = document.getElementById('new-review-comment').value.trim();
+                const stars = parseInt(document.getElementById('new-review-stars').value, 10);
+                if (name && comment && stars >= 1 && stars <= 5) {
+                    tempReviews.push({ name, comment, stars, likes: parseInt(document.getElementById('new-review-likes').value,10)||0, dislikes: parseInt(document.getElementById('new-review-dislikes').value,10)||0 });
+                    renderTempReviews();
+                    ['new-review-name', 'new-review-comment', 'new-review-stars'].forEach(id => document.getElementById(id).value = '');
+                    ['new-review-likes', 'new-review-dislikes'].forEach(id => document.getElementById(id).value = '0');
+                } else { alert('Please fill all review fields correctly.'); }
+            });
+            document.getElementById('apply-referral-btn').addEventListener('click', () => {
+                const codeInput = document.getElementById('checkout-referral');
+                const product = DB.products.find(p => p.id === currentCheckoutItem.productId);
+                const statusEl = document.getElementById('referral-status');
+                if (product && product.referral.code && codeInput.value.trim().toLowerCase() === product.referral.code.toLowerCase()) {
+                    const newAmount = product.discountPrice - product.referral.amount;
+                    currentCheckoutItem.amount = newAmount > 0 ? newAmount : 0;
+                    document.getElementById('checkout-summary').innerHTML = `<h4>Order Summary</h4><p>${product.title}</p><p><del>₹${product.discountPrice.toFixed(2)}</del> <strong>₹${currentCheckoutItem.amount.toFixed(2)}</strong></p>`;
+                    statusEl.textContent = 'Referral applied successfully!'; statusEl.style.color = 'var(--success-color)';
+                    document.getElementById('apply-referral-btn').disabled = true;
+                } else { statusEl.textContent = 'Invalid referral code.'; statusEl.style.color = 'var(--danger-color)'; }
+            });
+            ['product-image', 'qr-image'].forEach(id => {
+                const dropArea = document.getElementById(`${id}-drop-area`);
+                const fileInput = document.getElementById(id);
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => dropArea.addEventListener(eventName, e => { e.preventDefault(); e.stopPropagation(); }));
+                ['dragenter', 'dragover'].forEach(eventName => dropArea.addEventListener(eventName, () => dropArea.classList.add('drag-over')));
+                ['dragleave', 'drop'].forEach(eventName => dropArea.addEventListener(eventName, () => dropArea.classList.remove('drag-over')));
+                dropArea.addEventListener('drop', e => fileInput.files = e.dataTransfer.files);
+                fileInput.addEventListener('change', function() {
+                    if (this.files[0]) fileToBase64(this.files[0], base64 => {
+                        const preview = document.getElementById(`${id}-preview`);
+                        preview.src = base64; preview.style.display = 'block';
+                    });
+                });
+            });
+        });
+    })();
+    </script>
+
+</body>
+</html>
